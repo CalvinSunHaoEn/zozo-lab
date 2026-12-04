@@ -101,7 +101,6 @@
   transform: none !important; filter: none;
 }
 .showcase[data-tone=originals] { background: #eeeee8; }
-.showcase[data-tone=originals] .stage-word { display: none; }
 .showcase[data-tone=originals] .stage-product {
   transform: none; height: 94%; width: min(80%, 640px);
 }
