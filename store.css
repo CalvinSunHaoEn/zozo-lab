@@ -145,6 +145,7 @@
    https://framer.com/m/ShimmerTextFX-vy7tf2.js@Ilk1HPtGr11rZ8UmLTbz */
 @supports ((background-clip: text) or (-webkit-background-clip: text)) {
   .stage-word {
+    padding: .08em .12em;
     background-image: linear-gradient(to right, var(--ink), var(--shimmer-accent), var(--ink));
     background-size: 200% 100%;
     background-clip: text;
@@ -155,6 +156,7 @@
   }
   .stage-word::after {
     content: attr(data-word);
+    padding: inherit;
     position: absolute;
     inset: 0;
     pointer-events: none;
