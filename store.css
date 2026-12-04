@@ -140,3 +140,38 @@
 
 .shop-purchase .primary-link { width: 100%; max-width: none; margin-top: 20px; }
 .shop-purchase .release-note { margin-bottom: 0; }
+
+/* ShimmerTextFX gradient sweep adapted from the user-supplied Framer component:
+   https://framer.com/m/ShimmerTextFX-vy7tf2.js@Ilk1HPtGr11rZ8UmLTbz */
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+  .stage-word {
+    background-image: linear-gradient(to right, var(--ink), var(--shimmer-accent), var(--ink));
+    background-size: 200% 100%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    animation: hero-text-shimmer 2.5s linear infinite;
+  }
+  .stage-word::after {
+    content: attr(data-word);
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: linear-gradient(to right, transparent, var(--shimmer-accent), transparent);
+    background-size: 200% 100%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    filter: blur(8px);
+    opacity: .35;
+    animation: inherit;
+  }
+}
+@keyframes hero-text-shimmer {
+  from { background-position: 200% center; }
+  to { background-position: -200% center; }
+}
+@media(prefers-reduced-motion: reduce) {
+  .stage-word { animation: none; background: none; color: var(--ink); -webkit-text-fill-color: var(--ink); }
+  .stage-word::after { display: none; }
+}

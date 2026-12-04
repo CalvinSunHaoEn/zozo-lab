@@ -1,8 +1,8 @@
 /* Product presentation, authored for ZOZO Lab. No Framer runtime required. */
 const showcaseDesigns = [
-  { id: 'petal-drift', label: 'Petal Drift', word: 'PETAL', tone: 'originals' },
-  { id: 'orchid-flutter', label: 'Orchid Flutter', word: 'ORCHID', tone: 'originals' },
-  { id: 'mr-ghost', label: 'Mr. Ghost', word: 'GHOST', tone: 'ghost', image: ghostHeroImage }
+  { id: 'petal-drift', label: 'Petal Drift', word: 'PETAL', tone: 'originals', accent: '#3269bc' },
+  { id: 'orchid-flutter', label: 'Orchid Flutter', word: 'ORCHID', tone: 'originals', accent: '#e8a6c3' },
+  { id: 'mr-ghost', label: 'Mr. Ghost', word: 'GHOST', tone: 'ghost', accent: '#ffc329', image: ghostHeroImage }
 ];
 let showcaseUserPlay = false;
 let showcaseIndex = 0, showcaseTimer, showcasePlaying = false;
@@ -41,7 +41,7 @@ function renderShowcasePanel() {
     ? `<img class="crop hero-ghost-art" src="${d.image}" alt="Mr. Ghost with a softly glowing shade and yellow shoes">`
     : crop(p.images[0], p.name + ' — Product view');
   panel.innerHTML = `<div class="product-stage">
-    <span class="stage-word" aria-hidden="true">${d.word}</span>
+    <span class="stage-word" data-word="${d.word}" style="--shimmer-accent:${d.accent}" aria-hidden="true">${d.word}</span>
     <a href="${productUrl}" class="stage-product" aria-label="Explore ${p.name}">${image}</a>
   </div>
   <div class="showcase-bottom">
