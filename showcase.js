@@ -1,7 +1,7 @@
 /* Product presentation, authored for ZOZO Lab. No Framer runtime required. */
 const showcaseDesigns = [
-  { id: 'cheese-cutout', label: 'Cheese Cutout', word: 'CHEESE', tone: 'cheese' },
-  { id: 'fluid-metal', label: 'Fluid Metal', word: 'FLUID', tone: 'metal' },
+  { id: 'petal-drift', label: 'Petal Drift', word: 'PETAL', tone: 'originals' },
+  { id: 'orchid-flutter', label: 'Orchid Flutter', word: 'ORCHID', tone: 'originals' },
   { id: 'mr-ghost', label: 'Mr. Ghost', word: 'GHOST', tone: 'ghost', image: ghostHeroImage }
 ];
 let showcaseUserPlay = false;
@@ -12,8 +12,8 @@ function showcaseHome() {
     <div class="showcase-top"><div class="design-tabs" role="tablist" aria-label="Featured designs">${showcaseDesigns.map((d,i)=>`<button id="design-tab-${i}" role="tab" data-design="${i}" aria-controls="design-panel" aria-selected="${i===showcaseIndex}" tabindex="${i===showcaseIndex?0:-1}">${d.label}</button>`).join('')}</div><div class="slide-controls"><button data-showcase="previous" aria-label="Previous design">←</button><span class="slide-count">01 / ${String(showcaseDesigns.length).padStart(2,'0')}</span><button data-showcase="next" aria-label="Next design">→</button></div></div>
     <div id="design-panel" role="tabpanel" aria-labelledby="design-tab-${showcaseIndex}"></div>
   </section>
-  <section class="home-section launch-products" aria-labelledby="launch-products-title"><div class="section-heading"><h2 id="launch-products-title">SHOP <span>ZOZO LAB.</span></h2></div><div class="featured-grid">${showcaseDesigns.map(({id})=>homeCard(products.find(product=>product.id===id))).join('')}</div><a class="pill-link" href="#/shop">View all products <span aria-hidden="true">↗</span></a></section>
-  <section class="manifesto" aria-label="Everyday objects, individual expression"><p class="capsule-sentence"><span class="sentence-copy">Bring a little </span><span class="media-capsule capsule-life" aria-hidden="true"><img src="assets/editorial/cheese-city-natural-grip-v6.webp" alt="" width="1200" height="400" loading="lazy"></span><span class="sentence-copy"> personality to the everyday, with </span><span class="media-capsule capsule-metal" style="--capsule-delay:150ms" aria-hidden="true"><img src="assets/editorial/stone-liquid-metal-v1.webp" alt="" width="1000" height="333" loading="lazy"></span><span class="sentence-copy"> sculptural forms and </span><span class="media-capsule capsule-cheese" style="--capsule-delay:300ms" aria-hidden="true"><img src="assets/editorial/molten-cheese-v1.webp" alt="" width="1000" height="333" loading="lazy"></span><span class="sentence-copy"> playful details. Make it your own.</span></p></section>
+  <section class="home-section launch-products" aria-labelledby="launch-products-title"><div class="section-heading"><h2 id="launch-products-title">SHOP <span>ZOZO LAB.</span></h2></div><div class="featured-grid">${products.map(homeCard).join('')}</div><a class="pill-link" href="#/shop">View all products <span aria-hidden="true">↗</span></a></section>
+  <section class="manifesto" aria-label="Everyday objects, individual expression"><p class="capsule-sentence"><span class="sentence-copy">Bring a little </span><span class="media-capsule capsule-life" aria-hidden="true"><img src="assets/products/originals/petal-drift-party-table.webp" alt="" width="1200" height="400" loading="lazy"></span><span class="sentence-copy"> personality to the everyday, with </span><span class="media-capsule capsule-metal" style="--capsule-delay:150ms" aria-hidden="true"><img src="assets/products/originals/petal-drift-03-floral-detail.webp" alt="" width="1000" height="333" loading="lazy"></span><span class="sentence-copy"> expressive artwork and </span><span class="media-capsule capsule-cheese" style="--capsule-delay:300ms" aria-hidden="true"><img src="assets/products/originals/orchid-suite-iphone-17-pro-03-orchid-print.webp" alt="" width="1000" height="333" loading="lazy"></span><span class="sentence-copy"> playful details. Make it your own.</span></p></section>
   ${ghostFeature()}
   <section class="studio-teaser" aria-labelledby="studio-teaser-title">
     <div class="studio-teaser-copy">
@@ -26,9 +26,7 @@ function showcaseHome() {
       <img src="assets/editorial/studio-preview.webp" width="780" height="1520" loading="lazy" alt="ZOZO Lab Studio mobile preview showing an illustrated floral case in the discovery feed">
     </div>
   </section>
-  <section class="home-section upcoming-section"><div class="section-heading"><h2>NEXT <span>UP.</span></h2><p>Four more personalities. Full reveals and release details to come.</p></div><div class="product-grid">${products.filter(p=>comingSoonIds.has(p.id)).map(homeCard).join('')}</div></section>
-  <section class="launch-invite"><h2>BE FIRST.<br><span>BE A LITTLE ZOZO.</span></h2><p>Join the waitlist for Cheese Cutout and Fluid Metal.</p>${waitlistCTA()}</section>
-  <section class="buying-guide" aria-labelledby="guide-title"><div><h2 id="guide-title">Good to know.</h2><a class="text-link" href="#/about">Meet ZOZO Lab ↗</a></div><div><details><summary>Can I order now?</summary><p>For Mr. Ghost, contact hello@zozo-lab.com for pricing and ordering details. Phone-case online ordering is not open yet. Join the waitlist to receive launch invitations in signup order, in batches. Joining does not reserve a product. Saving a design only keeps it on this device and does not join the waitlist.</p></details><details><summary>Will it fit my phone?</summary><p>Supported phone models and final specifications will be confirmed before ordering opens. Images show design concepts.</p></details><details><summary>Shipping & returns</summary><p>Shipping destinations, delivery times and return terms will be available when ordering opens.</p></details></div></section>`;
+  <section class="buying-guide" aria-labelledby="guide-title"><div><h2 id="guide-title">Good to know.</h2><a class="text-link" href="#/about">Meet ZOZO Lab ↗</a></div><div><details><summary>Can I order now?</summary><p>Mr. Ghost is USD 45.00, ORDER TO PRINT. Email hello@zozo-lab.com to arrange an order. Accessories are currently design previews and online ordering is unavailable.</p></details><details><summary>Will it fit my phone?</summary><p>Supported models are listed on each product page. Gallery images show the model stated alongside the compatibility options.</p></details><details><summary>Shipping & returns</summary><p>Shipping destinations, delivery times and return terms will be available when ordering opens.</p></details></div></section>`;
 }
 
 function renderShowcasePanel() {
@@ -41,13 +39,13 @@ function renderShowcasePanel() {
   const productUrl = `#/product/${p.id}`;
   const image = d.image
     ? `<img class="crop hero-ghost-art" src="${d.image}" alt="Mr. Ghost with a softly glowing shade and yellow shoes">`
-    : crop(p.images[0], p.name + ' — Front view');
+    : crop(p.images[0], p.name + ' — Product view');
   panel.innerHTML = `<div class="product-stage">
     <span class="stage-word" aria-hidden="true">${d.word}</span>
     <a href="${productUrl}" class="stage-product" aria-label="Explore ${p.name}">${image}</a>
   </div>
   <div class="showcase-bottom">
-    <div class="showcase-description"><h1>${p.name}</h1></div>
+    <div class="showcase-description"><h1>${p.name}</h1><p>${productPrice(p)} · ${statusText(p)}</p></div>
     <div class="showcase-actions"><a class="pill-link dark" href="${productUrl}">View product <span aria-hidden="true">↗</span></a></div>
   </div>`;
   syncShowcaseControls();
@@ -92,7 +90,7 @@ function initShowcase(){
   if(!document.querySelector('#design-panel'))return;
   for (const design of showcaseDesigns) {
     const product = products.find(item => item.id === design.id);
-    const sources = design.image ? [design.image] : ['assets/' + art[product.images[0]][0]];
+    const sources = design.image ? [design.image] : [product.images[0]];
     for (const source of sources) {
       const image = new Image();
       image.src = source;
@@ -120,9 +118,9 @@ document.addEventListener('click',async e=>{
   }
   if(b.dataset.galleryView!==undefined){
     const p=products.find(p=>p.id===b.dataset.product),i=Number(b.dataset.galleryView);
-    document.querySelector('.gallery-stage').innerHTML=crop(p.images[i],p.name+' — '+['Front','Side','Inside'][i]+' view','fit');
+    document.querySelector('.gallery-stage').innerHTML=crop(p.images[i],p.name+' — '+p.viewLabels[i],'fit');
     document.querySelectorAll('[data-gallery-view]').forEach(el=>el.setAttribute('aria-pressed',String(el===b)));
-    document.querySelector('.gallery-counter').textContent=`0${i+1} / 0${p.images.length}`;
+    document.querySelector('.gallery-counter').textContent=`${String(i+1).padStart(2,'0')} / ${String(p.images.length).padStart(2,'0')}`;
   }
 });
 document.addEventListener('keydown',e=>{
