@@ -22,8 +22,8 @@ function ghostPage() {
       <h1>Mr. Ghost</h1>
       <p class="ghost-lead">A little office attitude.<br>A softer side after hours.</p>
       <p class="price">USD 45.00</p><p class="purchase-status">ORDER TO PRINT</p>
-      <a class="primary-link" href="${ghostInquiry}">Order to print <span aria-hidden="true">↗</span></a>
-      <p class="release-note">Order to print for US$45. Contact hello@zozo-lab.com to arrange your order and confirm shipping and production timing.</p>
+      <a class="primary-link" href="${shopUrl}">Order to print <span aria-hidden="true">↗</span></a>
+      <p class="release-note">US$45 · ORDER TO PRINT. Continue to our Shopify shop to confirm ordering details. For production timing and shipping, contact hello@zozo-lab.com.</p>
     </div>
     <div class="ghost-thumbnails detail-thumbnails" role="group" aria-label="Choose Mr. Ghost view">${thumbnails}</div>
     <div class="detail-notes">

@@ -26,7 +26,7 @@ function showcaseHome() {
       <img src="assets/editorial/studio-preview.webp" width="780" height="1520" loading="lazy" alt="ZOZO Lab Studio mobile preview showing an illustrated floral case in the discovery feed">
     </div>
   </section>
-  <section class="buying-guide" aria-labelledby="guide-title"><div><h2 id="guide-title">Good to know.</h2><a class="text-link" href="#/about">Meet ZOZO Lab ↗</a></div><div><details><summary>Can I order now?</summary><p>Mr. Ghost is USD 45.00, ORDER TO PRINT. Email hello@zozo-lab.com to arrange an order. Accessories are currently design previews and online ordering is unavailable.</p></details><details><summary>Will it fit my phone?</summary><p>Supported models are listed on each product page. Gallery images show the model stated alongside the compatibility options.</p></details><details><summary>Shipping & returns</summary><p>Shipping destinations, delivery times and return terms will be available when ordering opens.</p></details></div></section>`;
+  <section class="buying-guide" aria-labelledby="guide-title"><div><h2 id="guide-title">Good to know.</h2><a class="text-link" href="#/about">Meet ZOZO Lab ↗</a></div><div><details><summary>Can I order now?</summary><p>Mr. Ghost is USD 45.00, ORDER TO PRINT. Continue to our Shopify shop to order and confirm your product, model and payment.</p></details><details><summary>Will it fit my phone?</summary><p>Supported models are listed on each product page. Gallery images show the model stated alongside the compatibility options.</p></details><details><summary>Shipping & returns</summary><p>Shipping destinations, delivery times and return terms will be available when ordering opens.</p></details></div></section>`;
 }
 
 function renderShowcasePanel() {

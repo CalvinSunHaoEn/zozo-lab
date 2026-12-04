@@ -138,3 +138,6 @@
   .stage-product .catalog-cutout { padding: 12px; }
   .gallery-stage .catalog-cutout { padding: 24px; }
 }
+
+.shop-purchase .primary-link { width: 100%; max-width: none; margin-top: 20px; }
+.shop-purchase .release-note { margin-bottom: 0; }

@@ -1,3 +1,4 @@
+const shopUrl = 'https://ic2yln0ves5eg0rw-84451459309.shopifypreview.com/';
 /* Product records and imagery imported from the supplied Shopify First Look preview. */
 const storeProducts = [
   {
