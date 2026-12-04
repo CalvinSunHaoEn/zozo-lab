@@ -44,10 +44,7 @@ function productPage(p) {
 
   const views = p.viewLabels;
   return `<section class="detail store-detail">
-    <div class="gallery detail-media" aria-label="${p.name} image gallery">
-      <div class="gallery-stage">${crop(p.images[0], p.name + " — " + views[0], "fit")}</div>
-      <span class="gallery-counter" aria-hidden="true">01 / ${String(p.images.length).padStart(2,'0')}</span>
-    </div>
+    ${productGallery(p.id,p.name,p.images,views)}
     <div class="detail-info">
       <p class="eyebrow">${families[p.series].name} series</p>
       <h1>${p.name}</h1>
@@ -57,9 +54,6 @@ function productPage(p) {
       <select class="device-select" id="device-model" required><option value="" disabled selected>Select a model</option>${p.models.map(model=>`<option>${model}</option>`).join('')}</select>
       <p class="release-note">Gallery shown for ${p.models.includes('AirPods Max')?'AirPods Max':p.category==='cases'?'iPhone 17 Pro':'AirPods Pro (2nd generation)'}. </p>
       <button class="primary-link shop-checkout" type="submit">Continue to Shopify <span aria-hidden="true">↗</span></button><p class="release-note">Confirm this product and your model again in the shop before payment.</p></form><p class="release-note">US standard shipping included in the listed price.</p>
-    </div>
-    <div class="gallery-thumbnails detail-thumbnails" role="group" aria-label="Choose product view">
-      ${p.images.map((key, i) => `<button data-gallery-view="${i}" data-product="${p.id}" aria-label="${views[i]}" aria-pressed="${i === 0}">${crop(key, "")}<span>${views[i]}</span></button>`).join("")}
     </div>
     <div class="detail-notes">
       <p class="product-description">${p.description}</p>
@@ -71,7 +65,7 @@ function productPage(p) {
 }
 function collections(){return listing('all');}
 function about(){return `<section class="about"><p class="eyebrow">About ZOZO Lab</p><h1>Everyday objects.<br>Individual expression.</h1><p>ZOZO Lab creates original graphic cases and accessories, alongside characterful objects for everyday living.</p><p>Explore the cobalt floral artwork of Petal Drift and Orchid Flutter, or meet Mr. Ghost, our desk companion with a softer side.</p><a class="text-link" href="#/shop">Explore all products</a>${crop(products[0].images[1],'Petal Drift in a cobalt studio setting')}</section>`;}
-function render(){stopShowcase();if(drawer.open)drawer.close();const [route,id]=(location.hash==='#main'?'':location.hash.replace(/^#\/?/,'')).split('/');document.querySelector('.header').classList.toggle('over-hero',!route);let title='Objects for everyday expression';if(!route){main.innerHTML=home();}else if(route==='shop'){main.innerHTML=listing(id);updateCatalog();title=activeSeries==='all'?'All products':activeSeries==='cases'?'Phone cases':families[activeSeries].name;}else if(route==='collections'){main.innerHTML=collections();updateCatalog();title='Phone case series';}else if(route==='product'){const p=products.find(x=>x.id===id);main.innerHTML=p?productPage(p):`<section class="about"><h1>Object not found.</h1><p><a class="text-link" href="#/shop">Explore all objects</a></p></section>`;title=p?p.name:'Object not found';}else if(route==='about'){main.innerHTML=about();title='About';}else{main.innerHTML=`<section class="about"><h1>Page not found.</h1><p><a class="text-link" href="#/">Return home</a></p></section>`;}document.title=`ZOZO Lab Store — ${title}`;window.scrollTo({top:0,behavior:'instant'});updateSaved();initShowcase();siteMotion.refresh();}
+function render(){stopShowcase();stopProductGallery();if(drawer.open)drawer.close();const [route,id]=(location.hash==='#main'?'':location.hash.replace(/^#\/?/,'')).split('/');document.querySelector('.header').classList.toggle('over-hero',!route);let title='Objects for everyday expression';if(!route){main.innerHTML=home();}else if(route==='shop'){main.innerHTML=listing(id);updateCatalog();title=activeSeries==='all'?'All products':activeSeries==='cases'?'Phone cases':families[activeSeries].name;}else if(route==='collections'){main.innerHTML=collections();updateCatalog();title='Phone case series';}else if(route==='product'){const p=products.find(x=>x.id===id);main.innerHTML=p?productPage(p):`<section class="about"><h1>Object not found.</h1><p><a class="text-link" href="#/shop">Explore all objects</a></p></section>`;title=p?p.name:'Object not found';}else if(route==='about'){main.innerHTML=about();title='About';}else{main.innerHTML=`<section class="about"><h1>Page not found.</h1><p><a class="text-link" href="#/">Return home</a></p></section>`;}document.title=`ZOZO Lab Store — ${title}`;window.scrollTo({top:0,behavior:'instant'});updateSaved();initShowcase();initProductGallery();siteMotion.refresh();}
 function updateSaved(){document.querySelectorAll('[data-saved-count]').forEach(el=>el.textContent=`[${saved.length}]`);document.querySelectorAll('[data-save]').forEach(el=>{const yes=saved.includes(el.dataset.save);el.setAttribute('aria-pressed',String(yes));el.textContent=el.classList.contains('outline-button')?(yes?'Saved to your cart −':'Save to your cart +'):saveText(el.dataset.save);});}
 function toggleSave(id){if(!products.some(p=>p.id===id))return;saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];try{localStorage.setItem('zozo-saved',JSON.stringify(saved));}catch{}updateSaved();const toast=document.querySelector('.toast');toast.textContent=saved.includes(id)?'Added to your cart':'Removed from your cart';toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2200);if(drawer.open&&drawer.dataset.panel==='saved')savedPanel();}
 function miniProduct(p,remove=false){return `<article class="mini-product"><a href="#/product/${p.id}" aria-label="View ${p.name}">${crop(p.image,p.name)}</a><div><a href="#/product/${p.id}">${p.name}</a><p>${productPrice(p)}</p><small>${families[p.series].name} · ${statusText(p)}</small>${remove?`<button data-save="${p.id}" aria-label="Remove ${p.name} from your cart">Remove</button>`:''}</div></article>`;}

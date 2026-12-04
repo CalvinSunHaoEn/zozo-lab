@@ -116,12 +116,7 @@ document.addEventListener('click',async e=>{
     else{showcaseIndex=(showcaseIndex+(b.dataset.showcase==='next'?1:-1)+showcaseDesigns.length)%showcaseDesigns.length;showcasePlaying=false;showcaseUserPlay=false;}
     await paintShowcase({animate:true,direction:b.dataset.showcase==='previous'?-1:1});
   }
-  if(b.dataset.galleryView!==undefined){
-    const p=products.find(p=>p.id===b.dataset.product),i=Number(b.dataset.galleryView);
-    document.querySelector('.gallery-stage').innerHTML=crop(p.images[i],p.name+' — '+p.viewLabels[i],'fit');
-    document.querySelectorAll('[data-gallery-view]').forEach(el=>el.setAttribute('aria-pressed',String(el===b)));
-    document.querySelector('.gallery-counter').textContent=`${String(i+1).padStart(2,'0')} / ${String(p.images.length).padStart(2,'0')}`;
-  }
+
 });
 document.addEventListener('keydown',e=>{
   if(!e.target.matches('[data-design]'))return;

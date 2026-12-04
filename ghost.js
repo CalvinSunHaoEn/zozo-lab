@@ -8,15 +8,8 @@ const ghostAssetBase = 'assets/products/mr-ghost/v11';
 const ghostViews = ['Front', 'Side', 'Back'];
 
 function ghostPage() {
-  const thumbnails = ghostViews.map((view, index) => `<button type="button" data-ghost-view="${view}" aria-pressed="${index === 0}">
-    <img src="${ghostAssetBase}/${view.toLowerCase()}.png" alt="">
-    <span>${view}</span>
-  </button>`).join('');
-
-  return `<section class="detail store-detail ghost-detail">
-    <div class="ghost-product-image detail-media" aria-label="Mr. Ghost image gallery">
-        <img data-ghost-main src="${ghostAssetBase}/front.png" alt="Mr. Ghost front view" fetchpriority="high">
-    </div>
+return `<section class="detail store-detail ghost-detail">
+    ${productGallery('mr-ghost','Mr. Ghost',ghostViews.map(view=>ghostAssetBase+'/'+view.toLowerCase()+'.png'),ghostViews)}
     <div class="detail-info">
       <p class="eyebrow">ZOZO Lab / Lighting</p>
       <h1>Mr. Ghost</h1>
@@ -25,7 +18,6 @@ function ghostPage() {
       <a class="primary-link" href="${shopUrl}">Order to print <span aria-hidden="true">↗</span></a>
       <p class="release-note">US$45 · ORDER TO PRINT. Continue to our Shopify shop to confirm ordering details. For production timing and shipping, contact hello@zozo-lab.com.</p>
     </div>
-    <div class="ghost-thumbnails detail-thumbnails" role="group" aria-label="Choose Mr. Ghost view">${thumbnails}</div>
     <div class="detail-notes">
       <button class="outline-button" data-save="mr-ghost" aria-pressed="${saved.includes('mr-ghost')}">${saved.includes('mr-ghost') ? 'Saved to your cart −' : 'Save to your cart +'}</button>
     </div>
@@ -67,17 +59,3 @@ function ghostPage() {
     ${grid(products.filter(product => product.id !== 'mr-ghost').slice(0,3))}
   </section>`;
 }
-
-document.addEventListener('click', event => {
-  const button = event.target.closest('button[data-ghost-view]');
-  if (!button) return;
-
-  const gallery = button.closest('.ghost-detail');
-  const image = gallery.querySelector('[data-ghost-main]');
-  const view = button.dataset.ghostView;
-  image.src = `${ghostAssetBase}/${view.toLowerCase()}.png`;
-  image.alt = `Mr. Ghost ${view.toLowerCase()} view`;
-  gallery.querySelectorAll('[data-ghost-view]').forEach(option => {
-    option.setAttribute('aria-pressed', String(option === button));
-  });
-});
