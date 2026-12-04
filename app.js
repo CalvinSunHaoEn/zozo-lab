@@ -18,8 +18,15 @@ const money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',cu
 const main=document.querySelector('main'), drawer=document.querySelector('#drawer'), drawerContent=document.querySelector('#drawer-content');
 let saved=[];try{saved=JSON.parse(localStorage.getItem('zozo-saved')||'[]');if(!Array.isArray(saved))saved=[];saved=saved.filter(id=>products.some(p=>p.id===id));}catch{saved=[];}
 let filterCategory='all',sortOrder='editorial',largeGrid=false,activeSeries='all',returnFocus=null,toastTimer;
+let catalogImageSequence=0;
 function crop(key,alt='',extra='') {
  if(key==='ghost')return ghostPhoto(alt,extra);
+ const product=storeProducts.find(product=>product.image===key);
+ const cutout=product&&catalogCutouts[product.id];
+ if(cutout){
+  const clip='catalog-cutout-'+(++catalogImageSequence);
+  return `<svg class="crop catalog-cutout ${extra}" viewBox="${cutout.viewBox}" role="img" aria-label="${alt}" xmlns="http://www.w3.org/2000/svg">${cutout.path?`<defs><clipPath id="${clip}"><path d="${cutout.path}" clip-rule="evenodd"/></clipPath></defs>`:''}<image href="assets/products/originals/${cutout.file}" width="${cutout.width}" height="${cutout.height}"${cutout.path?` clip-path="url(#${clip})"`:''}/></svg>`;
+ }
  return `<img class="crop catalog-photo ${extra}" src="${key}" alt="${alt}" loading="lazy">`;
 }
 function saveText(id){return saved.includes(id)?'Saved to your cart −':'Save to your cart +';}
