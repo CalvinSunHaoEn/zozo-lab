@@ -87,7 +87,9 @@ async function paintShowcase({animate=false,direction=1,enter=false}={}){
 
 function initShowcase(){
   stopShowcase();
-  if(!document.querySelector('#design-panel'))return;
+  const panel=document.querySelector('#design-panel');
+  if(!panel)return;
+  initShowcaseSwipe(panel);
   for (const design of showcaseDesigns) {
     const product = products.find(item => item.id === design.id);
     const sources = design.image ? [design.image] : [product.images[0]];
@@ -99,6 +101,47 @@ function initShowcase(){
   paintShowcase({enter:true});
   scheduleShowcaseRotation();
 }
+function initShowcaseSwipe(panel) {
+  let start = null;
+  let suppressClickUntil = 0;
+  panel.addEventListener('pointerdown', event => {
+    suppressClickUntil = 0;
+    if (!event.isPrimary || !['touch', 'pen'].includes(event.pointerType)) {
+      start = null;
+      return;
+    }
+    if (!event.target.closest('.product-stage')) return;
+    start = { id: event.pointerId, x: event.clientX, y: event.clientY };
+  });
+  panel.addEventListener('pointermove', event => {
+    if (start?.id !== event.pointerId) return;
+    const dx = event.clientX - start.x, dy = event.clientY - start.y;
+    if (Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy) * 1.25 && event.cancelable) {
+      event.preventDefault();
+    }
+  });
+  panel.addEventListener('pointerup', event => {
+    if (start?.id !== event.pointerId) return;
+    const dx = event.clientX - start.x, dy = event.clientY - start.y;
+    start = null;
+    if (Math.abs(dx) <= 12 || Math.abs(dx) <= Math.abs(dy) * 1.25) return;
+    suppressClickUntil = performance.now() + 500;
+    if (Math.abs(dx) < 44) return;
+    const direction = dx < 0 ? 1 : -1;
+    showcaseIndex = (showcaseIndex + direction + showcaseDesigns.length) % showcaseDesigns.length;
+    showcasePlaying = false;
+    showcaseUserPlay = false;
+    paintShowcase({ animate: true, direction });
+  });
+  panel.addEventListener('pointercancel', () => { start = null; });
+  panel.addEventListener('click', event => {
+    if (event.detail && performance.now() < suppressClickUntil) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+  }, { capture: true });
+}
+
 function scheduleShowcaseRotation(){
   clearInterval(showcaseTimer);
   if(!showcasePlaying)return;

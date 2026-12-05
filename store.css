@@ -230,3 +230,9 @@
   .store-detail .product-gallery .gallery-stage { height: clamp(280px, 48svh, 430px); }
   .product-gallery .detail-thumbnails { margin-top: 8px; }
 }
+
+/* Horizontal Hero gestures leave vertical scrolling and pinch zoom native. */
+.showcase .product-stage { touch-action: pan-y pinch-zoom; }
+.showcase .stage-product,
+.showcase .stage-product .crop { touch-action: pan-y pinch-zoom; }
+.showcase .stage-product img { -webkit-user-drag: none; user-select: none; }
