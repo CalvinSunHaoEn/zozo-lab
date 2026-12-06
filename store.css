@@ -236,3 +236,15 @@
 .showcase .stage-product,
 .showcase .stage-product .crop { touch-action: pan-y pinch-zoom; }
 .showcase .stage-product img { -webkit-user-drag: none; user-select: none; }
+
+/* Approved foreground treatment keeps the product visible through the lettering. */
+.showcase .stage-word {
+  z-index: 2;
+  pointer-events: none;
+  opacity: .55 !important;
+  letter-spacing: .01em;
+  font-size: clamp(7rem, 21vw, 24rem);
+}
+@media(max-width:760px) {
+  .showcase .stage-word { font-size: 20vw; }
+}
