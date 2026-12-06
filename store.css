@@ -278,7 +278,10 @@
 .showcase .product-stage [data-showcase="next"] { right: 0; }
 
 @media(max-width:760px) {
-  .showcase .product-stage { height: clamp(300px, 54svh, 470px); }
+  .showcase .product-stage {
+    height: clamp(300px, 54svh, 470px);
+    margin-block: 24px 28px;
+  }
   .showcase .stage-product,
   .showcase[data-tone=originals] .stage-product { width: 100%; height: 100%; }
   .showcase .stage-product .catalog-cutout { padding: 4px; }
