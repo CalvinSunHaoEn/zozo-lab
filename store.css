@@ -242,7 +242,7 @@
   z-index: 2;
   pointer-events: none;
   opacity: .55 !important;
-  letter-spacing: .01em;
+  letter-spacing: .005em;
   font-size: clamp(7rem, 21vw, 24rem);
 }
 @media(max-width:760px) {
