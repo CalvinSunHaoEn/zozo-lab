@@ -5,11 +5,11 @@ const showcaseDesigns = [
   { id: 'mr-ghost', label: 'Mr. Ghost', word: 'GHOST', tone: 'ghost', accent: '#ffc329', image: ghostHeroImage }
 ];
 let showcaseUserPlay = false;
-let showcaseIndex = 0, showcaseTimer, showcasePlaying = false;
+let showcaseIndex = 0, showcaseTimer, showcasePlaying = !matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function showcaseHome() {
   return `<section class="showcase" aria-label="Featured designs" aria-roledescription="carousel">
-    <div class="showcase-top"><div class="design-tabs" role="tablist" aria-label="Featured designs">${showcaseDesigns.map((d,i)=>`<button id="design-tab-${i}" role="tab" data-design="${i}" aria-controls="design-panel" aria-selected="${i===showcaseIndex}" tabindex="${i===showcaseIndex?0:-1}">${d.label}</button>`).join('')}</div><div class="slide-controls"><button data-showcase="previous" aria-label="Previous design">←</button><span class="slide-count">01 / ${String(showcaseDesigns.length).padStart(2,'0')}</span><button data-showcase="next" aria-label="Next design">→</button></div></div>
+    <div class="showcase-top"><div class="design-tabs" role="tablist" aria-label="Featured designs">${showcaseDesigns.map((d,i)=>`<button id="design-tab-${i}" role="tab" data-design="${i}" aria-controls="design-panel" aria-selected="${i===showcaseIndex}" tabindex="${i===showcaseIndex?0:-1}">${d.label}</button>`).join('')}</div></div>
     <div id="design-panel" role="tabpanel" aria-labelledby="design-tab-${showcaseIndex}"></div>
   </section>
   <section class="home-section launch-products" aria-labelledby="launch-products-title"><div class="section-heading"><h2 id="launch-products-title">SHOP <span>ZOZO LAB.</span></h2></div><div class="featured-grid">${products.map(homeCard).join('')}</div><a class="pill-link" href="#/shop">View all products <span aria-hidden="true">↗</span></a></section>
@@ -43,6 +43,7 @@ function renderShowcasePanel() {
   panel.innerHTML = `<div class="product-stage">
     <span class="stage-word" data-word="${d.word}" style="--shimmer-accent:${d.accent}" aria-hidden="true">${d.word}</span>
     <a href="${productUrl}" class="stage-product" aria-label="Explore ${p.name}">${image}</a>
+    <div class="slide-controls"><button data-showcase="previous" aria-label="Previous design">←</button><span class="slide-count">01 / ${String(showcaseDesigns.length).padStart(2,'0')}</span><button data-showcase="next" aria-label="Next design">→</button></div>
   </div>
   <div class="showcase-bottom">
     <div class="showcase-description"><h1>${p.name}</h1><p>${productPrice(p)} · ${statusText(p)}</p></div>
@@ -110,7 +111,7 @@ function initShowcaseSwipe(panel) {
       start = null;
       return;
     }
-    if (!event.target.closest('.product-stage')) return;
+    if (!event.target.closest('.product-stage') || event.target.closest('button')) return;
     start = { id: event.pointerId, x: event.clientX, y: event.clientY };
   });
   panel.addEventListener('pointermove', event => {
@@ -147,9 +148,9 @@ function scheduleShowcaseRotation(){
   if(!showcasePlaying)return;
   showcaseTimer=setInterval(()=>{
     const hero=document.querySelector('.showcase');
-    if(!hero||!showcasePlaying||document.hidden||(!showcaseUserPlay&&(hero.matches(':hover')||hero.contains(document.activeElement)))||drawer.open||hero.getBoundingClientRect().bottom<0)return;
+    if(!hero||!showcasePlaying||matchMedia('(prefers-reduced-motion: reduce)').matches||document.hidden||(!showcaseUserPlay&&((matchMedia('(hover: hover) and (pointer: fine)').matches&&hero.matches(':hover'))||hero.contains(document.activeElement)))||drawer.open||hero.getBoundingClientRect().bottom<0||hero.getBoundingClientRect().top>innerHeight)return;
     showcaseIndex=(showcaseIndex+1)%showcaseDesigns.length;paintShowcase({animate:true});
-  },7000);
+  },5000);
 }
 document.addEventListener('click',async e=>{
   const b=e.target.closest('button');if(!b)return;

@@ -146,7 +146,7 @@
 @supports ((background-clip: text) or (-webkit-background-clip: text)) {
   .stage-word {
     padding: .08em .12em;
-    background-image: linear-gradient(to right, var(--ink), var(--shimmer-accent), var(--ink));
+    background-image: linear-gradient(to right, transparent 40%, var(--shimmer-accent) 50%, transparent 60%);
     background-size: 200% 100%;
     background-clip: text;
     -webkit-background-clip: text;
@@ -160,7 +160,7 @@
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background-image: linear-gradient(to right, transparent, var(--shimmer-accent), transparent);
+    background-image: linear-gradient(to right, transparent 40%, var(--shimmer-accent) 50%, transparent 60%);
     background-size: 200% 100%;
     background-clip: text;
     -webkit-background-clip: text;
@@ -174,7 +174,7 @@
   to { background-position: -200% center; }
 }
 @media(prefers-reduced-motion: reduce) {
-  .stage-word { animation: none; background: none; color: var(--ink); -webkit-text-fill-color: var(--ink); }
+  .stage-word { animation: none; background: none; color: transparent; -webkit-text-fill-color: transparent; }
   .stage-word::after { display: none; }
 }
 
@@ -247,4 +247,41 @@
 }
 @media(max-width:760px) {
   .showcase .stage-word { font-size: 20vw; }
+}
+
+/* Keep navigation beside the product, within easy reach on phones. */
+.showcase .showcase-top { grid-template-columns: 1fr; }
+.showcase .showcase-top .design-tabs { grid-column: 1; justify-self: center; }
+.showcase .product-stage .slide-controls {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  justify-self: stretch;
+  z-index: 3;
+  pointer-events: none;
+  display: block;
+}
+.showcase .product-stage .slide-controls button {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  background: #ffffffb3;
+  pointer-events: auto;
+}
+.showcase .product-stage [data-showcase="previous"] { left: 0; }
+.showcase .product-stage [data-showcase="next"] { right: 0; }
+.showcase .product-stage .slide-count {
+  display: block;
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  font-size: .875rem;
 }
