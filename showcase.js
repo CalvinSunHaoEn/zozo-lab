@@ -43,7 +43,7 @@ function renderShowcasePanel() {
   panel.innerHTML = `<div class="product-stage">
     <span class="stage-word" data-word="${d.word}" style="--shimmer-accent:${d.accent}" aria-hidden="true">${d.word}</span>
     <a href="${productUrl}" class="stage-product" aria-label="Explore ${p.name}">${image}</a>
-    <div class="slide-controls"><button data-showcase="previous" aria-label="Previous design">←</button><span class="slide-count">01 / ${String(showcaseDesigns.length).padStart(2,'0')}</span><button data-showcase="next" aria-label="Next design">→</button></div>
+    <div class="slide-controls"><button data-showcase="previous" aria-label="Previous design">←</button><button data-showcase="next" aria-label="Next design">→</button></div>
   </div>
   <div class="showcase-bottom">
     <div class="showcase-description"><h1>${p.name}</h1><p>${productPrice(p)} · ${statusText(p)}</p></div>
@@ -52,8 +52,6 @@ function renderShowcasePanel() {
   syncShowcaseControls();
 }
 function syncShowcaseControls(){
-  if(!document.querySelector('.slide-count'))return;
-  document.querySelector('.slide-count').textContent=`${String(showcaseIndex+1).padStart(2,'0')} / ${String(showcaseDesigns.length).padStart(2,'0')}`;
   const pause=document.querySelector('[data-showcase="pause"]');
   if(pause){pause.textContent=showcasePlaying?'Ⅱ':'▷';pause.setAttribute('aria-label',`${showcasePlaying?'Pause':'Play'} product slideshow`);}
 }
