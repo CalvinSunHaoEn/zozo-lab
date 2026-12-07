@@ -40,3 +40,38 @@
 .showcase-actions{grid-template-columns:1fr}
 .manifesto{padding-block:80px 60px}
 @media(max-width:760px){.showcase-top .design-tabs{grid-column:1}.showcase-top .slide-controls{grid-column:2}.showcase-actions{grid-template-columns:1fr}.manifesto{padding:60px 20px 40px}.home-product-card .metadata{margin-block:16px 14px}.home-product-card .metadata h3{font-size:1.05rem}}
+
+/* Keep the home product card on one white surface. */
+.launch-products .product-card .visual {
+  background: #fff;
+}
+.launch-products .product-card .card-topline {
+  inset: 18px 19px auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: auto;
+  gap: 8px;
+}
+.launch-products .product-card .card-topline .card-badge {
+  position: static;
+  padding: 0;
+  background: transparent;
+  white-space: normal;
+}
+.launch-products .product-card .card-topline .card-price {
+  position: static;
+  flex-shrink: 0;
+  width: auto;
+  height: auto;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+}
+.launch-products .product-card .card-price::before,
+.launch-products .product-card .card-price::after {
+  content: none;
+}
+.launch-products .product-card .price-currency {
+  padding-top: 0;
+}
