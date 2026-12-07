@@ -93,7 +93,12 @@ const siteMotion = (() => {
       for(const entry of entries)if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}
     },{rootMargin:'0px 0px -7% 0px',threshold:.06});
     document.querySelectorAll('.section-heading,.story-heading,.launch-invite').forEach(group=>{
-      [...group.children].forEach((el,i)=>{if(el.matches('h2')){splitHeading(el);reveal(el,i,'words');}else reveal(el,i);});
+      [...group.children].forEach((el,i)=>{
+        if(el.matches('h2:not(#launch-products-title)')){
+          splitHeading(el);
+          reveal(el,i,'words');
+        }else reveal(el,i);
+      });
     });
     document.querySelectorAll('.featured-grid,.product-grid,.collection-tiles,.story-notes').forEach(group=>{
       [...group.children].forEach((el,i)=>reveal(el,i%4,el.matches('.collection-tile')?'image':'rise'));
