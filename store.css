@@ -294,3 +294,6 @@
   .showcase .product-stage .slide-controls button:hover { background: transparent; color: var(--ink); }
   .showcase .product-stage .slide-controls .ui-icon { width: 18px; height: 18px; }
 }
+
+.listing .listing-actions { justify-content: flex-end; padding: 0 3% 16px; }
+@media (max-width: 760px) { .listing .listing-actions { padding-inline: 20px; } }
