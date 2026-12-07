@@ -31,8 +31,9 @@ function crop(key,alt='',extra='') {
 }
 function saveText(id){return saved.includes(id)?'Saved to your cart −':'Save to your cart +';}
 function card(p){if(p.id==='mr-ghost')return ghostCard(p);return `<article class="product-card"><a class="visual" href="#/product/${p.id}" aria-label="View ${p.name}">${crop(p.image,p.name+' design preview')}${!comingSoonIds.has(p.id)&&p.alternate?crop(p.alternate,p.name+' alternate view','alternate'):''}</a><div class="card-topline"><span class="card-badge">Eastern Culture</span><span class="card-price" aria-label="${productPrice(p)}">${comingSoonIds.has(p.id)?'<span class="price-pending">Price at<br>launch</span>':`<span class="price-currency">USD</span><span class="price-amount">${p.price.toFixed(2)}</span>`}</span></div><p class="card-series">${families[p.series].name} series</p><div class="metadata"><h3><a href="#/product/${p.id}">${p.name}</a></h3><span>${comingSoonIds.has(p.id)?'Coming soon':'Explore ↗'}</span></div><button class="save-small" data-save="${p.id}" aria-label="Save ${p.name} to your cart" aria-pressed="${saved.includes(p.id)}">${saveText(p.id)}</button></article>`;}
-function homeCard(p){
- const content=card(p).replace(/<button class="save-small"[^>]*>[\s\S]*?<\/button>/g,'').replace(/<p class="card-series">[\s\S]*?<\/p>/g,'').replace(/<a\b[^>]*>/g,tag=>{const cls=tag.match(/class="([^"]*)"/);return cls?'<span class="'+cls[1]+'">':'<span>';}).replaceAll('</a>','</span>').replace(/<span>Explore ↗<\/span>/g,'');
+function homeCard(p, useCutout = false){
+ const markup = useCutout === true && p.id === 'mr-ghost' ? ghostCard(p, true) : card(p);
+ const content=markup.replace(/<button class="save-small"[^>]*>[\s\S]*?<\/button>/g,'').replace(/<p class="card-series">[\s\S]*?<\/p>/g,'').replace(/<a\b[^>]*>/g,tag=>{const cls=tag.match(/class="([^"]*)"/);return cls?'<span class="'+cls[1]+'">':'<span>';}).replaceAll('</a>','</span>').replace(/<span>Explore ↗<\/span>/g,'');
  return content.replace(/<article class="([^"]+)">/,'<a class="$1 home-product-card" href="#/product/'+p.id+'" aria-label="'+p.name+' — '+productPrice(p)+' · '+statusText(p)+'">').replace('</article>','</a>');
 }
 function grid(items){return `<div class="product-grid">${items.map(card).join('')}</div>`;}
