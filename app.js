@@ -34,7 +34,8 @@ function card(p){if(p.id==='mr-ghost')return ghostCard(p);return `<article class
 function homeCard(p, useCutout = false){
  const markup = useCutout === true && p.id === 'mr-ghost' ? ghostCard(p, true) : card(p);
  const content=markup.replace(/<button class="save-small"[^>]*>[\s\S]*?<\/button>/g,'').replace(/<p class="card-series">[\s\S]*?<\/p>/g,'').replace(/<a\b[^>]*>/g,tag=>{const cls=tag.match(/class="([^"]*)"/);return cls?'<span class="'+cls[1]+'">':'<span>';}).replaceAll('</a>','</span>').replace(/<span>Explore ↗<\/span>/g,'');
- return content.replace(/<article class="([^"]+)">/,'<a class="$1 home-product-card" href="#/product/'+p.id+'" aria-label="'+p.name+' — '+productPrice(p)+' · '+statusText(p)+'">').replace('</article>','</a>');
+ const phoneCaseClass = p.category === 'cases' ? ' phone-case-card' : '';
+ return content.replace(/<article class="([^"]+)">/,'<a class="$1 home-product-card'+phoneCaseClass+'" href="#/product/'+p.id+'" aria-label="'+p.name+' — '+productPrice(p)+' · '+statusText(p)+'">').replace('</article>','</a>');
 }
 function grid(items){return `<div class="product-grid">${items.map(card).join('')}</div>`;}
 function home(){return showcaseHome();}

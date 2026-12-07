@@ -115,3 +115,9 @@
 .launch-products .product-card .card-price::after {
   content: none;
 }
+
+@media (max-width: 760px) {
+  .launch-products .featured-grid .product-card.phone-case-card .visual {
+    height: clamp(270px, 72vw, 300px);
+  }
+}
