@@ -1,0 +1,88 @@
+.collection-hero {
+  --collection-ink: #101c2e;
+  --collection-mobile: #a8bfd9;
+  background: var(--collection-mobile);
+  color: var(--collection-ink);
+}
+.collection-hero--brand { margin-top: 76px; }
+.collection-hero-slide { position: relative; }
+.collection-hero [hidden] { display: none !important; }
+.collection-hero-image { display: block; width: 100%; height: auto; }
+.collection-hero-copy {
+  position: absolute;
+  inset-inline-start: 5%;
+  top: 48%;
+  transform: translateY(-50%);
+  width: 34%;
+  display: grid;
+  justify-items: start;
+  gap: clamp(12px, 1.5vw, 26px);
+}
+.collection-hero-wordmark { display: block; width: 100%; height: auto; }
+.collection-hero-title { margin: 0; color: inherit; font-size: clamp(2rem, 5vw, 5rem); line-height: 1; letter-spacing: -.04em; }
+.collection-hero-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.collection-hero-copy .collection-hero-link,
+#zozo-originals .collection-hero-copy .collection-hero-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 44px;
+  padding: 8px 17px;
+  border: 1px solid var(--collection-ink);
+  border-radius: 9px;
+  color: #fff;
+  background: var(--collection-ink);
+  text-decoration: none;
+  font-size: .875rem;
+}
+.collection-hero-copy .collection-hero-link:hover,
+#zozo-originals .collection-hero-copy .collection-hero-link:hover { background: #22344a; }
+.collection-hero-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 16px;
+  background: #f6f6f2;
+}
+.collection-hero-controls button {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid #dcded7;
+  border-radius: 9px;
+  padding: 0 12px;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+.collection-hero-controls button:hover { background: #eeeee8; }
+.collection-hero-controls svg { width: 18px; height: 18px; }
+.collection-hero :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.collection-hero-count { min-width: 3rem; text-align: center; font-size: .875rem; }
+@media (max-width: 760px) {
+  .collection-hero--brand { margin-top: 68px; }
+  .collection-hero-slide { display: flex; flex-direction: column; }
+  .collection-hero-copy {
+    position: static;
+    order: -1;
+    width: 100%;
+    transform: none;
+    justify-items: center;
+    text-align: center;
+    padding: 16px 20px 13px;
+    gap: 9px;
+  }
+  .collection-hero-wordmark { width: min(83%, 330px); }
+  .collection-hero-image { aspect-ratio: 1.28; object-fit: cover; object-position: 83% center; }
+}

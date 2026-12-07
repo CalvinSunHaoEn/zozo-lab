@@ -103,9 +103,6 @@ const siteMotion = (() => {
   }
   reduced.addEventListener('change',()=>{
     stopWheel();document.querySelectorAll('.reveal-target').forEach(el=>el.classList.add('is-visible'));
-    if(reduced.matches&&typeof stopShowcase==='function'){
-      stopShowcase();showcasePlaying=false;paintShowcase();
-    }
     if(capsule)updateCapsule();
   });
   return {refresh,stopWheel,reduced};
