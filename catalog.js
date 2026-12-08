@@ -1,8 +1,9 @@
-const shopUrl = 'https://ic2yln0ves5eg0rw-84451459309.shopifypreview.com/';
+const shopUrl = 'https://dsidd6-yi.myshopify.com/';
 /* Product records and imagery imported from the supplied Shopify First Look preview. */
 const storeProducts = [
   {
     "id": "petal-drift",
+    "shopifyHandle": "petal-drift",
     "name": "Petal Drift",
     "category": "cases",
     "price": 34.99,
@@ -25,19 +26,33 @@ const storeProducts = [
     ],
     "models": [
       "iPhone 17 Pro",
+      "iPhone 18 Pro Max",
+      "iPhone 18 Pro",
       "iPhone 17 Pro Max",
       "iPhone Air",
       "iPhone 17",
+      "iPhone 16 Pro Max",
+      "iPhone 16 Pro",
       "iPhone 16 Plus",
+      "iPhone 16",
       "iPhone 15 Pro Max",
+      "iPhone 15 Pro",
+      "iPhone 15 Plus",
+      "iPhone 15",
+      "iPhone 14 Pro Max",
       "iPhone 14 Pro",
+      "iPhone 14 Plus",
       "iPhone 14",
       "iPhone 13 Pro Max",
       "iPhone 13 Pro",
       "iPhone 13",
+      "iPhone 13 mini",
       "iPhone 12 Pro Max",
+      "iPhone 12 Pro",
       "iPhone 12",
       "iPhone 12 mini",
+      "iPhone 11 Pro Max",
+      "iPhone 11 Pro",
       "iPhone 11"
     ],
     "colors": [
@@ -48,6 +63,7 @@ const storeProducts = [
   },
   {
     "id": "petal-drift-airpods",
+    "shopifyHandle": "petal-drift-airpods-case",
     "name": "Petal Drift AirPods Case",
     "category": "earbuds",
     "price": 29.99,
@@ -74,8 +90,7 @@ const storeProducts = [
       "AirPods (3rd generation)",
       "AirPods (4th generation)",
       "AirPods Pro (1st generation)",
-      "AirPods Pro (2nd generation)",
-      "AirPods Pro (3rd generation)"
+      "AirPods Pro (2nd generation)"
     ],
     "colors": [
       "Cobalt / Ivory"
@@ -85,6 +100,7 @@ const storeProducts = [
   },
   {
     "id": "petal-drift-airpods-max",
+    "shopifyHandle": "petal-drift-airpods-max-covers",
     "name": "Petal Drift AirPods Max Covers",
     "category": "earbuds",
     "price": 39.99,
@@ -116,6 +132,7 @@ const storeProducts = [
   },
   {
     "id": "orchid-flutter",
+    "shopifyHandle": "orchid-print",
     "name": "Orchid Flutter",
     "category": "cases",
     "price": 34.99,
@@ -151,7 +168,21 @@ const storeProducts = [
       "iPhone 12 Pro Max",
       "iPhone 12",
       "iPhone 12 mini",
-      "iPhone 11"
+      "iPhone 11",
+      "iPhone 12 Pro",
+      "iPhone 18 Pro",
+      "iPhone 18 Pro Max",
+      "iPhone 16 Pro Max",
+      "iPhone 16 Pro",
+      "iPhone 16",
+      "iPhone 15 Pro",
+      "iPhone 15 Plus",
+      "iPhone 15",
+      "iPhone 14 Pro Max",
+      "iPhone 14 Plus",
+      "iPhone 13 mini",
+      "iPhone 11 Pro Max",
+      "iPhone 11 Pro"
     ],
     "colors": [
       "Cobalt / Cream / Pink"
@@ -161,6 +192,7 @@ const storeProducts = [
   },
   {
     "id": "orchid-flutter-airpods",
+    "shopifyHandle": "orchid-print-airpods-case",
     "name": "Orchid Flutter AirPods Case",
     "category": "earbuds",
     "price": 29.99,
@@ -187,8 +219,7 @@ const storeProducts = [
       "AirPods (3rd generation)",
       "AirPods (4th generation)",
       "AirPods Pro (1st generation)",
-      "AirPods Pro (2nd generation)",
-      "AirPods Pro (3rd generation)"
+      "AirPods Pro (2nd generation)"
     ],
     "colors": [
       "Cobalt / Cream / Pink"
@@ -198,6 +229,7 @@ const storeProducts = [
   },
   {
     "id": "orchid-flutter-airpods-max",
+    "shopifyHandle": "orchid-print-airpods-max-covers",
     "name": "Orchid Flutter AirPods Max Covers",
     "category": "earbuds",
     "price": 39.99,

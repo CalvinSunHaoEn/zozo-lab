@@ -121,3 +121,6 @@
     height: clamp(270px, 72vw, 300px);
   }
 }
+
+.header-right a { display: inline-flex; align-items: center; min-height: 44px; }
+#mr-ghost { scroll-margin-top: 90px; }
