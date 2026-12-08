@@ -270,18 +270,16 @@ const catalogCutouts = {
     "viewBox": "395 153 959 1880"
   },
   "petal-drift-airpods": {
-    "file": "petal-airpods-gallery-02-closed-front.webp",
-    "width": 440,
-    "height": 440,
-    "viewBox": "20 90 389 244",
-    "path": "M98 183 C98 139 119 96 171 95 H326 C375 95 400 128 403 174 L403 251 C402 302 380 328 325 329 H176 C135 329 112 308 103 276 C99 300 89 318 72 326 C46 338 25 312 25 278 C24 245 35 216 51 200 C52 190 54 184 61 184 C66 183 73 185 80 188 Z M56 208 C43 222 35 249 36 276 C36 298 46 317 58 315 C74 313 89 282 92 258 C95 233 83 217 73 211 C67 211 61 210 56 208 Z"
+    "file": "petal-drift-airpods-case-transparent-shadow.png",
+    "width": 1254,
+    "height": 1254,
+    "viewBox": "61 261 1099 696"
   },
   "petal-drift-airpods-max": {
-    "file": "petal-home-max.webp",
-    "width": 440,
-    "height": 288,
-    "viewBox": "17 26 195 229",
-    "path": "M114 27 C166 27 201 52 207 100 C210 117 210 139 209 157 C209 196 199 223 174 237 C157 247 135 253 114 253 C83 253 62 244 43 228 C25 211 19 188 19 158 C18 130 21 104 31 82 C47 46 75 28 114 27 Z"
+    "file": "petal-airpods-max-installed-transparent.png",
+    "width": 1280,
+    "height": 1280,
+    "viewBox": "130 15 965 1215"
   },
   "orchid-flutter": {
     "file": "orchid-print-home-phone.webp",
@@ -291,17 +289,15 @@ const catalogCutouts = {
     "path": "M104 56 H199 C217 56 231 70 231 89 V340 C231 361 220 374 199 375 H108 C86 375 72 361 72 338 V295 Q78 286 77 278 V248 Q77 240 72 235 V89 C72 71 87 56 104 56 Z"
   },
   "orchid-flutter-airpods": {
-    "file": "orchid-print-home-pods.webp",
-    "width": 430,
-    "height": 215,
-    "viewBox": "220 55 201 119",
-    "path": "M271 96 C272 73 290 57 313 57 H378 C401 57 418 73 419 99 V132 C419 154 405 173 382 173 H313 C287 173 272 155 270 132 C267 148 260 162 250 170 C235 181 222 165 224 146 C224 128 234 110 242 104 Q250 99 258 104 Z M242 113 C234 124 231 137 232 151 C232 162 238 170 244 165 C254 159 261 144 262 131 C263 119 251 111 242 113 Z"
+    "file": "orchid-print-airpods-case-transparent-shadow.png",
+    "width": 1000,
+    "height": 1000,
+    "viewBox": "22 203 909 595"
   },
   "orchid-flutter-airpods-max": {
-    "file": "orchid-print-home-max.webp",
-    "width": 430,
-    "height": 277,
-    "viewBox": "13 18 200 237",
-    "path": "M113 20 C157 20 187 42 202 78 C210 97 212 124 212 151 C212 184 203 214 182 232 C165 246 142 253 113 253 C90 253 65 246 46 231 C24 212 16 183 16 149 C15 119 22 94 29 75 C41 44 72 21 113 20 Z"
+    "file": "orchid-airpods-max-installed-transparent.png",
+    "width": 1280,
+    "height": 1280,
+    "viewBox": "130 15 965 1215"
   }
 };
