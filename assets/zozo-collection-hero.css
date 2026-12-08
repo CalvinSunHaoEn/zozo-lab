@@ -34,11 +34,12 @@
 #zozo-originals .collection-hero-copy .collection-hero-link {
   display: inline-flex;
   align-items: center;
-  gap: 18px;
-  min-height: 44px;
-  padding: 8px 17px;
+  justify-content: center;
+  min-height: var(--action-height, 48px);
+  padding: 11px 24px;
+  line-height: 1.5;
   border: 1px solid var(--collection-ink);
-  border-radius: 9px;
+  border-radius: var(--action-radius, 9999px);
   color: #fff;
   background: var(--collection-ink);
   text-decoration: none;
@@ -60,7 +61,7 @@
   min-width: 44px;
   min-height: 44px;
   border: 1px solid #dcded7;
-  border-radius: 9px;
+  border-radius: var(--action-radius, 9999px);
   padding: 0 12px;
   color: inherit;
   background: transparent;
@@ -69,6 +70,15 @@
 .collection-hero-controls button:hover { background: #eeeee8; }
 .collection-hero-controls svg { width: 18px; height: 18px; }
 .collection-hero :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.collection-hero-copy .collection-hero-link:focus-visible {
+  outline-color: var(--collection-ink);
+}
+@media (min-width: 761px) {
+  /* The visible Petal Drift wordmark starts 57px into the 2172px asset. */
+  .collection-hero-wordmark[src*="petal-drift-wordmark.webp"] + .collection-hero-link {
+    margin-inline-start: 2.6243%;
+  }
+}
 .collection-hero-count { min-width: 3rem; text-align: center; font-size: .875rem; }
 @media (max-width: 760px) {
   .collection-hero--brand { margin-top: 68px; }
@@ -84,5 +94,10 @@
     gap: 9px;
   }
   .collection-hero-wordmark { width: min(83%, 330px); }
+  .collection-hero-copy .collection-hero-link,
+  #zozo-originals .collection-hero-copy .collection-hero-link {
+    padding-inline: 20px;
+    font-size: 1rem;
+  }
   .collection-hero-image { aspect-ratio: 1.28; object-fit: cover; object-position: 83% center; }
 }
