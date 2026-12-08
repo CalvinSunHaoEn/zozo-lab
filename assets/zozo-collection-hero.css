@@ -82,16 +82,38 @@
 .collection-hero-count { min-width: 3rem; text-align: center; font-size: .875rem; }
 @media (max-width: 760px) {
   .collection-hero--brand { margin-top: 68px; }
-  .collection-hero-slide { display: flex; flex-direction: column; }
+  .collection-hero-slide {
+    --collection-image-height: calc(100vw / 1.08);
+    display: flex;
+    flex-direction: column;
+    isolation: isolate;
+    overflow: hidden;
+    background: linear-gradient(180deg, #829bb9 0%, #829bb9 65%, #a8bfd9 100%);
+  }
+  /* Blur only the studio floor, then dissolve it into the shared blue canvas. */
+  .collection-hero-slide::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    top: calc(var(--collection-image-height) - 48px);
+    height: 48px;
+    z-index: 1;
+    pointer-events: none;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    -webkit-mask-image: linear-gradient(transparent, #000);
+    mask-image: linear-gradient(transparent, #000);
+  }
   .collection-hero-copy {
-    position: static;
-    order: -1;
+    position: relative;
+    inset: auto;
+    z-index: 2;
     width: 100%;
     transform: none;
     justify-items: center;
     text-align: center;
-    padding: 16px 20px 13px;
-    gap: 9px;
+    padding: 8px 20px 32px;
+    gap: 14px;
   }
   .collection-hero-wordmark { width: min(83%, 330px); }
   .collection-hero-copy .collection-hero-link,
@@ -99,5 +121,11 @@
     padding-inline: 20px;
     font-size: 1rem;
   }
-  .collection-hero-image { aspect-ratio: 1.28; object-fit: cover; object-position: 83% center; }
+  .collection-hero-image {
+    height: var(--collection-image-height);
+    object-fit: cover;
+    object-position: 83% center;
+    -webkit-mask-image: linear-gradient(#000 84%, transparent 100%);
+    mask-image: linear-gradient(#000 84%, transparent 100%);
+  }
 }
