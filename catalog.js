@@ -1,4 +1,4 @@
-const shopUrl = 'https://dsidd6-yi.myshopify.com/';
+const shopUrl = 'https://zozolab.myshopify.com/';
 /* Product records and imagery imported from the supplied Shopify First Look preview. */
 const storeProducts = [
   {
