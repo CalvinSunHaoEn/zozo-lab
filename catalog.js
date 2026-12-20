@@ -258,11 +258,61 @@ const storeProducts = [
     ],
     "detail": "Dye-sublimation printed outer ear cup covers. Left and right pair.",
     "status": "Design preview. Images are AI-assisted product renders. Ordering is unavailable."
+  },
+  {
+    "id": "midnight-plum",
+    "shopifyHandle": "midnight-plum",
+    "name": "Midnight Plum",
+    "category": "cases",
+    "price": 34.99,
+    "image": "assets/products/originals/brand-card-midnight-plum.png",
+    "models": [
+      "iPhone 17 Pro",
+      "iPhone Duo",
+      "iPhone 18 Pro Max",
+      "iPhone 18 Pro",
+      "iPhone 17 Pro Max",
+      "iPhone Air",
+      "iPhone 17",
+      "iPhone 16 Pro Max",
+      "iPhone 16 Pro",
+      "iPhone 16 Plus",
+      "iPhone 16",
+      "iPhone 15 Pro Max",
+      "iPhone 15 Pro",
+      "iPhone 15 Plus",
+      "iPhone 15",
+      "iPhone 14 Pro Max",
+      "iPhone 14 Pro",
+      "iPhone 14 Plus",
+      "iPhone 14",
+      "iPhone 13 Pro Max",
+      "iPhone 13 Pro",
+      "iPhone 13",
+      "iPhone 13 mini",
+      "iPhone 12 Pro Max",
+      "iPhone 12 Pro",
+      "iPhone 12",
+      "iPhone 12 mini",
+      "iPhone 11 Pro Max",
+      "iPhone 11 Pro",
+      "iPhone 11",
+      "Galaxy S26",
+      "Galaxy S26 Plus",
+      "Galaxy S26 Ultra"
+    ]
   }
 ];
 
 /* Original Shopify cutout viewports and silhouettes, scaled to their source canvases. */
 const catalogCutouts = {
+  "midnight-plum": {
+    "file": "brand-card-midnight-plum.png",
+    "width": 1600,
+    "height": 1600,
+    "viewBox": "436 84 729 1433",
+    "path": "M585 95 L566 98 L535 108 L514 119 L494 134 L478 151 L463 174 L451 205 L446 232 L446 526 L450 537 L446 547 L446 689 L447 705 L451 708 L446 720 L446 872 L461 895 L466 911 L466 1103 L461 1121 L446 1150 L446 1373 L455 1408 L466 1431 L477 1447 L494 1465 L518 1483 L539 1494 L564 1501 L592 1505 L731 1505 L991 1504 L1023 1501 L1047 1496 L1065 1490 L1085 1480 L1113 1459 L1135 1430 L1143 1413 L1151 1385 L1152 1364 L1154 1359 L1154 756 L1149 743 L1154 738 L1154 509 L1150 506 L1150 503 L1154 492 L1154 481 L1150 469 L1154 465 L1154 401 L1150 396 L1154 385 L1154 233 L1152 232 L1149 209 L1142 186 L1135 171 L1121 150 L1102 131 L1077 114 L1049 102 L1019 95 Z"
+  },
   "petal-drift": {
     "file": "petal-home-phone.webp",
     "width": 1748,
