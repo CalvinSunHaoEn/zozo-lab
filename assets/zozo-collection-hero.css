@@ -4,7 +4,7 @@
   background: var(--collection-mobile);
   color: var(--collection-ink);
 }
-.collection-hero--brand { margin-top: 76px; }
+.collection-hero--brand { margin-top: 76px; position: relative; }
 .collection-hero-slide { position: relative; }
 .collection-hero [hidden] { display: none !important; }
 .collection-hero-image { display: block; width: 100%; height: auto; }
@@ -19,7 +19,7 @@
   gap: clamp(12px, 1.5vw, 26px);
 }
 .collection-hero-wordmark { display: block; width: 100%; height: auto; }
-.collection-hero-title { margin: 0; color: inherit; font-size: clamp(2rem, 5vw, 5rem); line-height: 1; letter-spacing: -.04em; }
+.collection-hero-title { margin: 0; color: inherit; font-size: clamp(2rem, 5vw, 5rem); line-height: 1.08; letter-spacing: -.04em; padding-top: .1em; }
 .collection-hero-sr {
   position: absolute;
   width: 1px;
@@ -138,3 +138,10 @@
 .collection-hero-dots button.is-active{background:#101c2e}
 @media (prefers-reduced-motion:reduce){.collection-hero-track{transition:none}}
 .collection-hero-slide.is-dark{color:#f6f1e7}.collection-hero-slide.is-dark .collection-hero-link{background:#f6f1e7;color:#101c2e;border-color:#f6f1e7}
+
+/* Dots inside image, near bottom */
+.collection-hero-controls{position:absolute;left:0;right:0;bottom:16px;z-index:5;padding:0;background:transparent;pointer-events:none}
+.collection-hero-dots{pointer-events:auto;gap:10px;padding:8px 12px;border-radius:999px;background:rgba(16,28,46,.28);backdrop-filter:blur(6px)}
+.collection-hero-dots button{min-width:12px;min-height:12px;width:12px;height:12px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.55);box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.collection-hero-dots button.is-active{background:#fff}
+.collection-hero-copy{top:50%}

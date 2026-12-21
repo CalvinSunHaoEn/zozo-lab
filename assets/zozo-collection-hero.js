@@ -15,35 +15,29 @@
     let requestedPlay = !reduced.matches;
     let hovered = false;
     let timer;
-    controls.innerHTML = `<button type="button" data-move="-1" aria-label="Previous collection">${chevron('previous')}</button><span class="collection-hero-dots">${slides.map((_,i)=>`<button type="button" data-dot="${i}" aria-label="Go to slide ${i+1}"></button>`).join('')}</span><span class="collection-hero-count" data-count></span><button type="button" data-move="1" aria-label="Next collection">${chevron('next')}</button><button type="button" data-play></button>`;
+    controls.innerHTML = `<span class="collection-hero-dots">${slides.map((_,i)=>`<button type="button" data-dot="${i}" aria-label="Go to slide ${i+1}"></button>`).join('')}</span>`;
     controls.hidden = false;
-    const count = controls.querySelector('[data-count]');
-    const play = controls.querySelector('[data-play]');
     const live = root.querySelector('[data-collection-announcer]');
 
     function show(index, announce = false) {
       current = (index + slides.length) % slides.length;
       const track=root.querySelector('[data-collection-track]'); if(track) track.style.transform=`translateX(-${current*100}%)`; slides.forEach((slide,i)=>slide.setAttribute('aria-hidden',i!==current)); controls.querySelectorAll('[data-dot]').forEach((d,i)=>d.classList.toggle('is-active',i===current));
-      count.textContent = `${current + 1} / ${slides.length}`;
       if (announce && live) live.textContent = `${slides[current].dataset.title}, ${current + 1} of ${slides.length}`;
     }
 
     function resetTimer() {
       clearInterval(timer);
-      play.textContent = requestedPlay ? 'Pause' : 'Play';
-      play.setAttribute('aria-label', requestedPlay ? 'Pause slideshow' : 'Play slideshow');
       if (!requestedPlay || hovered || document.hidden) return;
       timer = setInterval(() => {
         if (!root.isConnected) return destroy(root);
         show(current + 1);
-      }, 7000);
+      }, 3000);
     }
 
     controls.addEventListener('click', event => {
       const button = event.target.closest('button');
       if (!button) return;
-      if (button.dataset.dot!==undefined) { requestedPlay=false; show(Number(button.dataset.dot),true); } else if (button === play) requestedPlay = !requestedPlay;
-      else { requestedPlay = false; show(current + Number(button.dataset.move), true); }
+      if (button.dataset.dot!==undefined) show(Number(button.dataset.dot),true);
       resetTimer();
     }, options);
     root.addEventListener('focusin', event => {
@@ -51,7 +45,7 @@
       requestedPlay = false;
       resetTimer();
     }, options);
-    let startX=null; root.addEventListener('pointerdown',e=>startX=e.clientX,options); root.addEventListener('pointerup',e=>{if(startX===null)return; const dx=e.clientX-startX; startX=null; if(Math.abs(dx)>40){requestedPlay=false;show(current+(dx<0?1:-1),true);resetTimer();}},options);
+    let startX=null; root.addEventListener('pointerdown',e=>startX=e.clientX,options); root.addEventListener('pointerup',e=>{if(startX===null)return; const dx=e.clientX-startX; startX=null; if(Math.abs(dx)>40){show(current+(dx<0?1:-1),true);resetTimer();}},options);
     root.addEventListener('mouseenter', () => { hovered = true; resetTimer(); }, options);
     root.addEventListener('mouseleave', () => { hovered = false; resetTimer(); }, options);
     document.addEventListener('visibilitychange', resetTimer, options);
