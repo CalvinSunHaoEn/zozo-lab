@@ -17,7 +17,7 @@ function crop(key,alt='',extra='') {
  const cutout=product&&catalogCutouts[product.id];
  if(cutout){
   const clip='catalog-cutout-'+(++catalogImageSequence);
-  return `<svg class="crop catalog-cutout ${extra}" viewBox="${cutout.viewBox}" role="img" aria-label="${alt}" xmlns="http://www.w3.org/2000/svg">${cutout.path?`<defs><clipPath id="${clip}"><path d="${cutout.path}" clip-rule="evenodd"/></clipPath></defs>`:''}<image href="assets/products/originals/${cutout.file}" width="${cutout.width}" height="${cutout.height}"${cutout.path?` clip-path="url(#${clip})"`:''}/></svg>`;
+  return `<svg class="crop catalog-cutout ${extra}" viewBox="${cutout.viewBox}" role="img" aria-label="${alt}" xmlns="http://www.w3.org/2000/svg">${cutout.path?`<defs><clipPath id="${clip}"><path d="${cutout.path}" clip-rule="evenodd"/></clipPath></defs>`:''}<image href="${cutout.file.startsWith('data:')?cutout.file:'assets/products/originals/'+cutout.file}" width="${cutout.width}" height="${cutout.height}"${cutout.path?` clip-path="url(#${clip})"`:''}/></svg>`;
  }
  return `<img class="crop catalog-photo ${extra}" src="${key}" alt="${alt}" loading="lazy">`;
 }
