@@ -2,30 +2,15 @@ const shopUrl = 'https://zozolab.myshopify.com/';
 /* Product records and imagery imported from the supplied Shopify First Look preview. */
 const storeProducts = [
   {
-    "id": "petal-drift",
-    "shopifyHandle": "petal-drift",
-    "name": "Petal Drift",
+    "id": "silent-pine",
+    "shopifyHandle": "silent-pine",
+    "name": "Silent Pine",
     "category": "cases",
     "price": 34.99,
-    "description": "Broad blue petals sweep across a warm ivory ground. Deep cobalt and softer blue brushstrokes frame the wide rear camera opening.",
-    "series": "eastern",
-    "image": "assets/products/originals/petal-drift-02-white-background.webp",
-    "images": [
-      "assets/products/originals/petal-drift-02-white-background.webp",
-      "assets/products/originals/petal-drift-01-studio-hero.webp",
-      "assets/products/originals/petal-drift-03-floral-detail.webp",
-      "assets/products/originals/petal-drift-04-lifestyle.webp",
-      "assets/products/originals/petal-drift-05-camera-detail.webp"
-    ],
-    "viewLabels": [
-      "Product",
-      "Studio",
-      "Print detail",
-      "Lifestyle",
-      "Camera detail"
-    ],
+    "image": "assets/products/originals/brand-card-silent-pine.webp",
     "models": [
       "iPhone 17 Pro",
+      "iPhone Duo",
       "iPhone 18 Pro Max",
       "iPhone 18 Pro",
       "iPhone 17 Pro Max",
@@ -53,82 +38,54 @@ const storeProducts = [
       "iPhone 12 mini",
       "iPhone 11 Pro Max",
       "iPhone 11 Pro",
-      "iPhone 11"
-    ],
-    "colors": [
-      "Cobalt / Ivory"
-    ],
-    "detail": "Dye-sublimation printed phone case.",
-    "status": "Design preview. Images are AI-assisted product renders. Ordering is unavailable."
+      "iPhone 11",
+      "Galaxy S26",
+      "Galaxy S26 Plus",
+      "Galaxy S26 Ultra"
+    ]
   },
   {
-    "id": "petal-drift-airpods",
-    "shopifyHandle": "petal-drift-airpods-case",
-    "name": "Petal Drift AirPods Case",
-    "category": "earbuds",
-    "price": 29.99,
-    "description": "Cobalt-blue petals sweep across warm ivory on the Petal Drift case cover. Broad strokes and fine stems give the floral print a painterly look. This listing is for the charging-case cover. AirPods and the Apple charging case are shown for fit.",
-    "series": "eastern",
-    "image": "assets/products/originals/petal-airpods-gallery-02-closed-front.webp",
-    "images": [
-      "assets/products/originals/petal-airpods-gallery-02-closed-front.webp",
-      "assets/products/originals/petal-airpods-gallery-01-studio-hero.webp",
-      "assets/products/originals/petal-airpods-gallery-03-open-front.webp",
-      "assets/products/originals/petal-airpods-gallery-04-linen-lifestyle.webp",
-      "assets/products/originals/petal-airpods-gallery-05-closed-rear.webp"
-    ],
-    "viewLabels": [
-      "Product",
-      "Studio",
-      "Open view",
-      "Lifestyle",
-      "Rear view"
-    ],
+    "id": "midnight-plum",
+    "shopifyHandle": "midnight-plum",
+    "name": "Midnight Plum",
+    "category": "cases",
+    "price": 34.99,
+    "image": "assets/products/originals/brand-card-midnight-plum.png",
     "models": [
-      "AirPods (1st generation)",
-      "AirPods (2nd generation)",
-      "AirPods (3rd generation)",
-      "AirPods (4th generation)",
-      "AirPods Pro (1st generation)",
-      "AirPods Pro (2nd generation)"
-    ],
-    "colors": [
-      "Cobalt / Ivory"
-    ],
-    "detail": "Dye-sublimation printed AirPods case cover.",
-    "status": "Design preview. Images are AI-assisted product renders. Ordering is unavailable."
-  },
-  {
-    "id": "petal-drift-airpods-max",
-    "shopifyHandle": "petal-drift-airpods-max-covers",
-    "name": "Petal Drift AirPods Max Covers",
-    "category": "earbuds",
-    "price": 39.99,
-    "description": "Cobalt-blue petals sweep across a warm ivory background on the Petal Drift ear cup covers for AirPods Max. Includes one left and one right outer ear cup cover. AirPods Max headphones are shown for illustration and sold separately.",
-    "series": "eastern",
-    "image": "assets/products/originals/petal-max-gallery-02-white-background-pair.webp",
-    "images": [
-      "assets/products/originals/petal-max-gallery-02-white-background-pair.webp",
-      "assets/products/originals/petal-max-gallery-01-installed-hero.webp",
-      "assets/products/originals/petal-max-gallery-03-installed-side.webp",
-      "assets/products/originals/petal-max-gallery-04-exposed-controls.webp",
-      "assets/products/originals/petal-max-gallery-05-exposed-charging-port.webp"
-    ],
-    "viewLabels": [
-      "Pair",
-      "Installed",
-      "Side view",
-      "Controls",
-      "Charging port"
-    ],
-    "models": [
-      "AirPods Max"
-    ],
-    "colors": [
-      "Cobalt / Ivory"
-    ],
-    "detail": "Dye-sublimation printed outer ear cup covers. Left and right pair.",
-    "status": "Design preview. Images are AI-assisted product renders. Ordering is unavailable."
+      "iPhone 17 Pro",
+      "iPhone Duo",
+      "iPhone 18 Pro Max",
+      "iPhone 18 Pro",
+      "iPhone 17 Pro Max",
+      "iPhone Air",
+      "iPhone 17",
+      "iPhone 16 Pro Max",
+      "iPhone 16 Pro",
+      "iPhone 16 Plus",
+      "iPhone 16",
+      "iPhone 15 Pro Max",
+      "iPhone 15 Pro",
+      "iPhone 15 Plus",
+      "iPhone 15",
+      "iPhone 14 Pro Max",
+      "iPhone 14 Pro",
+      "iPhone 14 Plus",
+      "iPhone 14",
+      "iPhone 13 Pro Max",
+      "iPhone 13 Pro",
+      "iPhone 13",
+      "iPhone 13 mini",
+      "iPhone 12 Pro Max",
+      "iPhone 12 Pro",
+      "iPhone 12",
+      "iPhone 12 mini",
+      "iPhone 11 Pro Max",
+      "iPhone 11 Pro",
+      "iPhone 11",
+      "Galaxy S26",
+      "Galaxy S26 Plus",
+      "Galaxy S26 Ultra"
+    ]
   },
   {
     "id": "orchid-flutter",
@@ -260,15 +217,30 @@ const storeProducts = [
     "status": "Design preview. Images are AI-assisted product renders. Ordering is unavailable."
   },
   {
-    "id": "midnight-plum",
-    "shopifyHandle": "midnight-plum",
-    "name": "Midnight Plum",
+    "id": "petal-drift",
+    "shopifyHandle": "petal-drift",
+    "name": "Petal Drift",
     "category": "cases",
     "price": 34.99,
-    "image": "assets/products/originals/brand-card-midnight-plum.png",
+    "description": "Broad blue petals sweep across a warm ivory ground. Deep cobalt and softer blue brushstrokes frame the wide rear camera opening.",
+    "series": "eastern",
+    "image": "assets/products/originals/petal-drift-02-white-background.webp",
+    "images": [
+      "assets/products/originals/petal-drift-02-white-background.webp",
+      "assets/products/originals/petal-drift-01-studio-hero.webp",
+      "assets/products/originals/petal-drift-03-floral-detail.webp",
+      "assets/products/originals/petal-drift-04-lifestyle.webp",
+      "assets/products/originals/petal-drift-05-camera-detail.webp"
+    ],
+    "viewLabels": [
+      "Product",
+      "Studio",
+      "Print detail",
+      "Lifestyle",
+      "Camera detail"
+    ],
     "models": [
       "iPhone 17 Pro",
-      "iPhone Duo",
       "iPhone 18 Pro Max",
       "iPhone 18 Pro",
       "iPhone 17 Pro Max",
@@ -296,16 +268,88 @@ const storeProducts = [
       "iPhone 12 mini",
       "iPhone 11 Pro Max",
       "iPhone 11 Pro",
-      "iPhone 11",
-      "Galaxy S26",
-      "Galaxy S26 Plus",
-      "Galaxy S26 Ultra"
-    ]
+      "iPhone 11"
+    ],
+    "colors": [
+      "Cobalt / Ivory"
+    ],
+    "detail": "Dye-sublimation printed phone case.",
+    "status": "Design preview. Images are AI-assisted product renders. Ordering is unavailable."
+  },
+  {
+    "id": "petal-drift-airpods",
+    "shopifyHandle": "petal-drift-airpods-case",
+    "name": "Petal Drift AirPods Case",
+    "category": "earbuds",
+    "price": 29.99,
+    "description": "Cobalt-blue petals sweep across warm ivory on the Petal Drift case cover. Broad strokes and fine stems give the floral print a painterly look. This listing is for the charging-case cover. AirPods and the Apple charging case are shown for fit.",
+    "series": "eastern",
+    "image": "assets/products/originals/petal-airpods-gallery-02-closed-front.webp",
+    "images": [
+      "assets/products/originals/petal-airpods-gallery-02-closed-front.webp",
+      "assets/products/originals/petal-airpods-gallery-01-studio-hero.webp",
+      "assets/products/originals/petal-airpods-gallery-03-open-front.webp",
+      "assets/products/originals/petal-airpods-gallery-04-linen-lifestyle.webp",
+      "assets/products/originals/petal-airpods-gallery-05-closed-rear.webp"
+    ],
+    "viewLabels": [
+      "Product",
+      "Studio",
+      "Open view",
+      "Lifestyle",
+      "Rear view"
+    ],
+    "models": [
+      "AirPods (1st generation)",
+      "AirPods (2nd generation)",
+      "AirPods (3rd generation)",
+      "AirPods (4th generation)",
+      "AirPods Pro (1st generation)",
+      "AirPods Pro (2nd generation)"
+    ],
+    "colors": [
+      "Cobalt / Ivory"
+    ],
+    "detail": "Dye-sublimation printed AirPods case cover.",
+    "status": "Design preview. Images are AI-assisted product renders. Ordering is unavailable."
+  },
+  {
+    "id": "petal-drift-airpods-max",
+    "shopifyHandle": "petal-drift-airpods-max-covers",
+    "name": "Petal Drift AirPods Max Covers",
+    "category": "earbuds",
+    "price": 39.99,
+    "description": "Cobalt-blue petals sweep across a warm ivory background on the Petal Drift ear cup covers for AirPods Max. Includes one left and one right outer ear cup cover. AirPods Max headphones are shown for illustration and sold separately.",
+    "series": "eastern",
+    "image": "assets/products/originals/petal-max-gallery-02-white-background-pair.webp",
+    "images": [
+      "assets/products/originals/petal-max-gallery-02-white-background-pair.webp",
+      "assets/products/originals/petal-max-gallery-01-installed-hero.webp",
+      "assets/products/originals/petal-max-gallery-03-installed-side.webp",
+      "assets/products/originals/petal-max-gallery-04-exposed-controls.webp",
+      "assets/products/originals/petal-max-gallery-05-exposed-charging-port.webp"
+    ],
+    "viewLabels": [
+      "Pair",
+      "Installed",
+      "Side view",
+      "Controls",
+      "Charging port"
+    ],
+    "models": [
+      "AirPods Max"
+    ],
+    "colors": [
+      "Cobalt / Ivory"
+    ],
+    "detail": "Dye-sublimation printed outer ear cup covers. Left and right pair.",
+    "status": "Design preview. Images are AI-assisted product renders. Ordering is unavailable."
   }
 ];
 
 /* Original Shopify cutout viewports and silhouettes, scaled to their source canvases. */
 const catalogCutouts = {
+  "silent-pine": {"file":"brand-card-silent-pine.webp","width":477,"height":938,"viewBox":"0 0 477 938"},
   "midnight-plum": {
     "file": "brand-card-midnight-plum.png",
     "width": 1600,

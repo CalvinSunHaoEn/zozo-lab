@@ -1,19 +1,15 @@
 /* Add new, approved campaign artwork to this list to enable the carousel. */
 const brandCollectionSlides = [
-  {
-    title: 'Petal Drift',
-    image: 'assets/petal-drift-collection.webp',
-    alt: 'Petal Drift floral phone case, AirPods case and AirPods Max covers displayed in a blue studio',
-    wordmark: 'assets/petal-drift-wordmark.webp',
-    categories: 'iPhone cases, AirPods cases and AirPods Max covers'
-  }
+  {title:'Silent Pine',image:'assets/silent-pine-collection.webp',alt:'Silent Pine indigo woodblock winter pine phone case in a warm Christmas living room',categories:'MagSafe iPhone case',link:'https://zozolab.myshopify.com/products/silent-pine'},
+  {title:'Midnight Plum',image:'assets/midnight-plum-collection.webp',alt:'Midnight Plum ink wash phone case on a tea table',categories:'MagSafe iPhone case',link:'https://zozolab.myshopify.com/products/midnight-plum'},
+  {title:'Petal Drift',image:'assets/petal-drift-collection.webp',alt:'Petal Drift floral phone case, AirPods case and AirPods Max covers displayed in a blue studio',wordmark:'assets/petal-drift-wordmark.webp',categories:'iPhone cases, AirPods cases and AirPods Max covers'}
 ];
 
 function brandCollectionHero() {
-  return `<section class="collection-hero collection-hero--brand" aria-label="Featured collections" data-collection-hero>
+  return `<section class="collection-hero collection-hero--brand" aria-label="Featured collections" data-collection-hero><div class="collection-hero-viewport"><div class="collection-hero-track" data-collection-track>
     ${brandCollectionSlides.map((slide, i) => {
       const heading = i === 0 ? 'h1' : 'h2';
-      return `<div class="collection-hero-slide" data-collection-slide data-title="${slide.title}" ${i ? 'hidden' : ''}>
+      return `<div class="collection-hero-slide ${slide.title==='Midnight Plum'?'is-dark':''}" data-collection-slide data-title="${slide.title}" >
         <img class="collection-hero-image" src="${slide.image}" alt="${slide.alt}" width="1672" height="941" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}>
         <div class="collection-hero-copy">
           <${heading} class="${slide.wordmark ? 'collection-hero-sr' : 'collection-hero-title'}">${slide.title}</${heading}>
@@ -21,7 +17,7 @@ function brandCollectionHero() {
           <a class="collection-hero-link" href="${slide.link || shopDestinations.all}">Explore the collection</a>
         </div>
       </div>`;
-    }).join('')}
+    }).join('')}</div></div>
     <div class="collection-hero-controls" data-collection-controls hidden></div>
     <span class="collection-hero-sr" data-collection-announcer aria-live="polite"></span>
   </section>`;

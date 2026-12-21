@@ -129,3 +129,12 @@
     mask-image: linear-gradient(#000 84%, transparent 100%);
   }
 }
+
+.collection-hero-viewport{overflow:hidden}
+.collection-hero-track{display:flex;transition:transform .7s cubic-bezier(.22,1,.36,1);touch-action:pan-y}
+.collection-hero-slide{flex:0 0 100%;min-width:100%}
+.collection-hero-dots{display:flex;gap:8px}
+.collection-hero-dots button{min-width:12px;min-height:12px;width:12px;height:12px;padding:0;border-radius:50%;background:#c9cbc2}
+.collection-hero-dots button.is-active{background:#101c2e}
+@media (prefers-reduced-motion:reduce){.collection-hero-track{transition:none}}
+.collection-hero-slide.is-dark{color:#f6f1e7}.collection-hero-slide.is-dark .collection-hero-link{background:#f6f1e7;color:#101c2e;border-color:#f6f1e7}
