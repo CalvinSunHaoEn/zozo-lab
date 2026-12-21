@@ -38,10 +38,7 @@ const storeProducts = [
       "iPhone 12 mini",
       "iPhone 11 Pro Max",
       "iPhone 11 Pro",
-      "iPhone 11",
-      "Galaxy S26",
-      "Galaxy S26 Plus",
-      "Galaxy S26 Ultra"
+      "iPhone 11"
     ]
   },
   {
@@ -81,10 +78,7 @@ const storeProducts = [
       "iPhone 12 mini",
       "iPhone 11 Pro Max",
       "iPhone 11 Pro",
-      "iPhone 11",
-      "Galaxy S26",
-      "Galaxy S26 Plus",
-      "Galaxy S26 Ultra"
+      "iPhone 11"
     ]
   },
   {
