@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /discovery-preview/
+
+Sitemap: https://zozo-lab.com/sitemap.xml
